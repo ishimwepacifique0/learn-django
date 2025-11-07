@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <div><label for="">Name</label>
+            <input type="" name="name">
+        </div>
+        <div><label for="">Email</label>
+            <input type="email" name="email">
+        </div>
+        <div><label for="">Phone</label>
+            <input type="text" name="phone">
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+        {% for contact in records %}
+        <tr>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.email }}</td>
+            <td>{{ contact.phone }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>
